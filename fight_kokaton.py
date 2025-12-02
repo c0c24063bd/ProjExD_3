@@ -11,6 +11,27 @@ NUM_OF_BOMBS = 5  # 爆弾の数
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 
+class Score:
+    """
+    打ち落とした爆弾の数を表示するスコアクラス
+    フォントの設定：hgp創英角ポップ体
+    文字色：青
+    初期スコア：０
+    スコアは画面左下（横座標：100，縦座標：画面下部から50)
+    updateメソッド追加
+    """
+    def __init__(self):
+        self.point = 0
+        self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
+    def add(self, n: int):  # スコア加算
+        self.point += n
+    def update(self, screen: pg.Surface):  # スコア描画
+        text = f"スコア：{self.point}"
+        img = self.fonto.render(text, True, (0, 0, 255))
+        screen.blit(img, (100, HEIGHT - 50))
+    
+
+
 def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
     """
     オブジェクトが画面内or画面外を判定し，真理値タプルを返す関数
@@ -145,6 +166,7 @@ def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
     bg_img = pg.image.load("fig/pg_bg.jpg")
+    score = Score()  # スコア初期化
     bird = Bird((300, 200))
     # bomb = Bomb((255, 0, 0), 10)
     # bombs = [] 下のbombs
@@ -184,6 +206,7 @@ def main():
                         beam = None
                         bombs[b] = None
                         bird.change_img(6, screen)
+                        score.add(1)  # スコア加算
                         pg.display.update()
         bombs = [bomb for bomb in bombs if bomb is not None]
 
@@ -193,6 +216,8 @@ def main():
             beam.update(screen)   
         for bomb in bombs:
             bomb.update(screen)
+
+        score.update(screen)  # スコアを描画
         pg.display.update()
         tmr += 1
         clock.tick(50)

@@ -177,6 +177,7 @@ def main():
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
+    beam_list = []  # インスタンスを複数扱うための空リスト
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT:

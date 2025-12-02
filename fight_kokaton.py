@@ -29,8 +29,7 @@ class Score:
         text = f"スコア：{self.point}"
         img = self.fonto.render(text, True, (0, 0, 255))
         screen.blit(img, (100, HEIGHT - 50))
-    
-
+#空白が3マスあったため、2マスに変更しました。
 
 def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
     """

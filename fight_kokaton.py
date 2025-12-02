@@ -164,7 +164,7 @@ def main():
                 bird.change_img(8, screen)
                 pg.display.update()
                 time.sleep(1)
-                return
+                return 
 
         if bomb is not None:
             if beam is not None:
@@ -172,6 +172,9 @@ def main():
                     # ビームが爆弾に当たったら爆弾とビームを削除
                     beam = None
                     bomb = None
+                    bird.change_img(6, screen)
+                    pg.display.update()
+
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
         if beam is not None:  # ビームが存在していたら

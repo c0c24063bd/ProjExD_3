@@ -184,7 +184,8 @@ def main():
                 return
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
                 # スペースキー押下でBeamクラスのインスタンス生成
-                beam = Beam(bird)            
+                beam = Beam(bird)           
+                beam_list.append(beam) 
         screen.blit(bg_img, [0, 0])
         
         for b, bomb in enumerate(bombs):
@@ -199,21 +200,28 @@ def main():
                     time.sleep(1)
                     return 
 
-        for b, bomb in enumerate(bombs):
-            if bomb is not None:
-                if beam is not None:
-                    if beam.rct.colliderect(bomb.rct):
-                        # ビームが爆弾に当たったら爆弾とビームを削除
-                        beam = None
-                        bombs[b] = None
-                        bird.change_img(6, screen)
-                        score.add(1)  # スコア加算
-                        pg.display.update()
-        bombs = [bomb for bomb in bombs if bomb is not None]
+        for i, beam in enumerate(beam_list):
+            if beam is not None:
+                continue
+            for b, bomb in enumerate(bombs):
+                if bomb is not None:
+                        if bomb is None:
+                            continue
+                        if beam.rct.colliderect(bomb.rct):
+                            # ビームが爆弾に当たったら爆弾とビームを削除
+                            beam_list = None
+                            bombs[b] = None
+                            bird.change_img(6, screen)
+                            score.add(1)  # スコア加算
+                            pg.display.update()
 
+        bombs = [bomb for bomb in bombs if bomb is not None]
+        beam_list = [b for b in beam_list if b is not None]
+
+        beam_list = [b for b in beam_list if check_bound(b.rct)[0]]
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
-        if beam is not None:  # ビームが存在していたら
+        for beam in beam_list:  # ビームが存在していたら
             beam.update(screen)   
         for bomb in bombs:
             bomb.update(screen)
